@@ -110,7 +110,7 @@ class WorkflowTests(unittest.TestCase):
             self.build()
 
     def test_review(self):
-        self.assertIn("C01-IMG-P001-CLAUDE-R001", self.build()["claude_request"])
+        self.assertIn("대상 C01-IMG-P001", self.build()["claude_request"])
 
     def test_conflict(self):
         path = self.root / "projects/demo-product-ad/shots/CUT01/shot.json"
