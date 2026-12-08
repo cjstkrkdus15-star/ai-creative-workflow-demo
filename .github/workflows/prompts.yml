@@ -1,0 +1,49 @@
+name: Prompt workflow
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Project folder name
+        required: true
+        default: demo-product-ad
+        type: string
+      cut:
+        description: Cut
+        type: choice
+        options: [CUT01, CUT02, CUT03]
+        default: CUT01
+      kind:
+        description: Prompt type
+        type: choice
+        options: [image, video]
+        default: image
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - name: Check every demo cut and type
+        run: |
+          for cut in CUT01 CUT02 CUT03; do
+            for kind in image video; do
+              python scripts/workflow.py check --cut "$cut" --type "$kind"
+            done
+          done
+      - name: Build selected prompt
+        env:
+          PROJECT: ${{ inputs.project || 'demo-product-ad' }}
+          CUT: ${{ inputs.cut || 'CUT01' }}
+          KIND: ${{ inputs.kind || 'image' }}
+        run: python scripts/workflow.py build --project "$PROJECT" --cut "$CUT" --type "$KIND"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prompt-bundle
+          path: artifacts/
+          retention-days: 7

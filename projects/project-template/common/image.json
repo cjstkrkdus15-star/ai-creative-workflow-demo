@@ -1,0 +1,10 @@
+{
+  "version": "M001",
+  "targets": [
+    "image"
+  ],
+  "conditions": "기획 및 컷 조건과 일치할 때 적용",
+  "status": "unverified",
+  "text": "Single still image, 16:9 composition.",
+  "constraints": {}
+}

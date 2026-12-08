@@ -1,0 +1,22 @@
+{
+  "fixed_modules": [
+    "realism",
+    "style",
+    "product",
+    "background",
+    "lighting",
+    "camera",
+    "negative"
+  ],
+  "modules": {
+    "realism": "shared/style/realism.json",
+    "style": "shared/style/commercial.json",
+    "product": "projects/project-template/common/product.json",
+    "background": "projects/project-template/common/background.json",
+    "lighting": "shared/lighting/soft.json",
+    "camera": "shared/camera/product.json",
+    "negative": "shared/negative/common.json",
+    "image": "projects/project-template/common/image.json",
+    "video": "projects/project-template/common/video.json"
+  }
+}
