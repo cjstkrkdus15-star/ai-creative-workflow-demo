@@ -117,7 +117,8 @@ class WorkflowTests(unittest.TestCase):
         data = workflow.load(path)
         data["constraints"]["product"] = "round"
         path.write_text(json.dumps(data), encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "Required project/shot conflict"):\n            self.build()
+        with self.assertRaisesRegex(ValueError, "Required project/shot conflict"):
+            self.build()
 
 if __name__ == "__main__":
     unittest.main()
