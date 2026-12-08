@@ -75,6 +75,40 @@ class WorkflowTests(unittest.TestCase):
             with path.open("x"):
                 pass
 
+    def test_historical_module_version_rebuild(self):
+        path = self.root / "projects/demo-product-ad/project.json"
+        config = workflow.load(path)
+        original = config["modules"]["realism"]
+        module = self.root / "shared/style/realism-m002.json"
+        module.write_text(json.dumps({"version":"M002","targets":["image","video"],"status":"unverified","text":"M002 historical module","constraints":{}}), encoding="utf-8")
+        config["modules"]["realism"] = {"versions":{"M001":original,"M002":"shared/style/realism-m002.json"}}
+        path.write_text(json.dumps(config), encoding="utf-8")
+        p = self.prompt_path()
+        data = workflow.load(p)
+        before = p.read_bytes()
+        rebuilt = self.build(version="C01-IMG-P001")
+        self.assertIn("Precise product framing", rebuilt["prompt"])
+        self.assertEqual(p.read_bytes(), before)
+        data["common_modules"][0]["version"] = "M002"
+        p.write_text(json.dumps(data), encoding="utf-8")
+        self.assertIn("M002 historical module", self.build(version="C01-IMG-P001")["prompt"])
+
+    def test_missing_historical_module_fails(self):
+        path = self.root / "projects/demo-product-ad/project.json"
+        config = workflow.load(path)
+        config["modules"]["realism"] = {"versions":{"M002":"shared/style/missing.json"}}
+        path.write_text(json.dumps(config), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Missing module version realism M001"):
+            self.build(version="C01-IMG-P001")
+
+    def test_required_conflict_fails(self):
+        path = self.root / "projects/demo-product-ad/shots/CUT01/shot.json"
+        data = workflow.load(path)
+        data["constraints"]["product"] = "round"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Required project/shot conflict"):
+            self.build()
+
     def test_review(self):
         self.assertIn("C01-IMG-P001-CLAUDE-R001", self.build()["claude_request"])
 
