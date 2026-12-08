@@ -1,0 +1,46 @@
+{
+  "id": "C02-VID-P001",
+  "project": "project-template",
+  "cut": "CUT02",
+  "author_ai": "Codex",
+  "model": "gpt-6.1-sol",
+  "prompt": "Slow camera orbit around the stationary perfume bottle.",
+  "previous_version": null,
+  "change_reason": "교육용 최초 미검증 초안",
+  "common_modules": [
+    {
+      "name": "realism",
+      "version": "M001"
+    },
+    {
+      "name": "style",
+      "version": "M001"
+    },
+    {
+      "name": "product",
+      "version": "M001"
+    },
+    {
+      "name": "background",
+      "version": "M001"
+    },
+    {
+      "name": "lighting",
+      "version": "M001"
+    },
+    {
+      "name": "camera",
+      "version": "M001"
+    },
+    {
+      "name": "negative",
+      "version": "M001"
+    },
+    {
+      "name": "video",
+      "version": "M001"
+    }
+  ],
+  "review_status": "pending",
+  "generation_status": "unverified"
+}

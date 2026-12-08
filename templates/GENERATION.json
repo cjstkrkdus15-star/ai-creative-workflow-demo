@@ -1,0 +1,29 @@
+{
+  "generated_at": null,
+  "project": null,
+  "cut": null,
+  "prompt_id": null,
+  "take_id": null,
+  "upscale_id": null,
+  "actual_prompt": null,
+  "model": null,
+  "model_version": null,
+  "settings": {
+    "resolution": null,
+    "duration_seconds": null,
+    "aspect_ratio": null,
+    "seed": null
+  },
+  "references": [
+    {
+      "url": null,
+      "role": null
+    }
+  ],
+  "result_url": null,
+  "success_elements": [],
+  "failure_elements": [],
+  "next_changes": [],
+  "user_approval": "pending",
+  "verified": false
+}

@@ -56,3 +56,13 @@ AI 이미지 및 영상 제작 프로젝트의 프롬프트 작성, 검수, 버�
 - 사용자 승인 전 main 브랜치에 병합하지 않는다.
 - API Key, 비밀번호 및 인증 정보를 파일에 저장하지 않는다.
 - 대용량 이미지와 영상은 외부 저장소의 링크로 관리한다.
+
+## 상세 규칙 문서
+
+- docs/NAMING_RULES.md
+- docs/VERSION_RULES.md
+- docs/CROSS_REVIEW_WORKFLOW.md
+- docs/AUTOMATION_GUIDE.md
+- docs/QUICK_START.md
+
+교육용 초안은 실제 생성 미검증 및 사용자 승인 대기로 표시한다.
